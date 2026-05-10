@@ -1,0 +1,184 @@
+==============================
+APACHE2 WEB SERVER SETUP
+Ubuntu Server - GNS3 LAB
+==============================
+
+NETWORK INFORMATION
+------------------------------
+Server IP Address : 192.168.100.10
+Subnet Mask      : 255.255.255.0
+Default Gateway  : 192.168.100.1
+
+==============================
+1. CONFIGURE NETWORK
+==============================
+
+Check interfaces:
+
+ip addr
+
+Enable interface:
+
+sudo ip link set eth0 up
+
+Assign IP address:
+
+sudo ip addr add 192.168.100.10/24 dev eth0
+
+Add default gateway:
+
+sudo ip route add default via 192.168.100.1
+
+Test connectivity:
+
+ping 192.168.100.1
+
+==============================
+2. UPDATE SYSTEM
+==============================
+
+sudo apt update
+
+==============================
+3. INSTALL APACHE2
+==============================
+
+sudo apt install apache2 -y
+
+==============================
+4. START APACHE SERVICE
+==============================
+
+sudo systemctl start apache2
+
+Enable service at boot:
+
+sudo systemctl enable apache2
+
+Check service status:
+
+sudo systemctl status apache2
+
+Expected result:
+active (running)
+
+==============================
+5. DISABLE FIREWALL
+==============================
+
+Check firewall status:
+
+sudo ufw status
+
+Disable firewall:
+
+sudo ufw disable
+
+==============================
+6. TEST WEB SERVER
+==============================
+
+From Ubuntu:
+
+curl localhost
+
+Or open browser:
+
+http://localhost
+
+From Windows Client:
+
+http://192.168.100.10
+
+==============================
+7. CREATE CUSTOM WEB PAGE
+==============================
+
+Open index.html:
+
+sudo nano /var/www/html/index.html
+
+Example content:
+
+--------------------------------
+<h1>Welcome To My Apache Server</h1>
+<p>GNS3 Web Server LAB</p>
+--------------------------------
+
+Save file.
+
+Restart Apache:
+
+sudo systemctl restart apache2
+
+==============================
+8. APACHE IMPORTANT FILES
+==============================
+
+Website directory:
+
+/var/www/html
+
+Apache configuration:
+
+/etc/apache2/apache2.conf
+
+Virtual hosts:
+
+/etc/apache2/sites-available/
+
+==============================
+9. USEFUL COMMANDS
+==============================
+
+Restart Apache:
+
+sudo systemctl restart apache2
+
+Stop Apache:
+
+sudo systemctl stop apache2
+
+Start Apache:
+
+sudo systemctl start apache2
+
+Reload Apache:
+
+sudo systemctl reload apache2
+
+Check listening ports:
+
+sudo ss -tulpn | grep apache
+
+==============================
+10. TEST CONNECTIVITY
+==============================
+
+From Router:
+
+ping 192.168.100.10
+
+From Windows:
+
+ping 192.168.100.10
+
+Open browser:
+
+http://192.168.100.10
+
+==============================
+LAB FEATURES
+==============================
+
+- Routing
+- NAT/PAT
+- Apache Web Server
+- HTTP
+- Ubuntu Server
+- GNS3 Networking
+- CCNA Practice
+
+==============================
+END OF FILE
+==============================
